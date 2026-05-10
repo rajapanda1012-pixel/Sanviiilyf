@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>My Membership</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+  body{background:#fff0f3;color:#333;min-height:100vh}
+  :root{--pink:#c2185b;--light-pink:#f8bbd0;--soft:#fff0f3}
+
+  /* NAV */
+  .top-nav{position:sticky;top:0;z-index:100;background:rgba(255,240,243,0.95);backdrop-filter:blur(8px);display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid #f8bbd0}
+  .nav-logo{font-size:18px;font-weight:700;color:var(--pink)}
+  .nav-links{display:flex;gap:12px}
+  .nav-btn{background:none;border:none;cursor:pointer;font-size:13px;color:var(--pink);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;border-radius:8px;transition:background .2s}
+  .nav-btn:hover{background:#fce4ec}
+  .nav-btn i{font-size:20px}
+  .install-btn{background:var(--pink);color:#fff;border:none;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}
+
+  /* HERO */
+  .hero{position:relative;width:100%;height:260px;overflow:hidden}
+  .hero img,.hero-bg{width:100%;height:100%;object-fit:cover}
+  .hero-bg{background:linear-gradient(135deg,#f48fb1,#c2185b);display:flex;align-items:center;justify-content:center}
+  .hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.15),rgba(0,0,0,0.4))}
+  .subscribe-fab{position:absolute;bottom:16px;right:16px;background:rgba(255,255,255,0.15);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.4);color:#fff;border-radius:12px;padding:8px 12px;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+
+  /* PROFILE */
+  .profile-section{padding:24px 20px 16px;text-align:center;background:#fff0f3}
+  .profile-name{font-size:26px;font-weight:700;color:var(--pink);margin-bottom:10px}
+  .social-icons{display:flex;justify-content:center;gap:16px;margin-bottom:14px}
+  .social-btn{width:40px;height:40px;border-radius:50%;border:2px solid var(--pink);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--pink);background:none;font-size:18px;transition:all .2s}
+  .social-btn:hover{background:var(--pink);color:#fff}
+  .bio{font-size:14px;color:#555;line-height:1.6;max-width:320px;margin:0 auto 18px}
+  .action-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .action-btn{padding:11px 22px;border-radius:10px;border:none;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+  .btn-outline{background:var(--pink);color:#fff}
+  .btn-outline:hover{background:#ad1457;transform:translateY(-1px)}
+
+  /* SECTION */
+  .section{padding:20px 16px}
+  .section-title{font-size:20px;font-weight:700;color:var(--pink);margin-bottom:14px;display:flex;align-items:center;gap:6px}
+
+  /* SUBSCRIPTION CARDS */
+  .sub-card{background:#fff;border-radius:16px;padding:16px;display:flex;gap:14px;align-items:flex-start;border:1.5px solid #f8bbd0;margin-bottom:14px;box-shadow:0 2px 12px rgba(194,24,91,0.07)}
+  .sub-card-img{width:90px;height:90px;border-radius:12px;object-fit:cover;flex-shrink:0}
+  .sub-card-img-placeholder{width:90px;height:90px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:32px}
+  .sub-info{flex:1}
+  .sub-title{font-size:15px;font-weight:700;color:var(--pink);margin-bottom:4px}
+  .sub-desc{font-size:12px;color:#777;line-height:1.5;margin-bottom:10px}
+  .sub-price{font-size:13px;font-weight:700;color:var(--pink);margin-bottom:8px}
+  .sub-cta{background:var(--pink);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;width:100%;transition:all .2s}
+  .sub-cta:hover{background:#ad1457}
+
+  /* BOTTOM NAV */
+  .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--pink);display:flex;z-index:100}
+  .bottom-nav-btn{flex:1;background:none;border:none;color:#fff;padding:14px;cursor:pointer;font-size:24px;display:flex;align-items:center;justify-content:center;transition:background .2s;border-top:1px solid rgba(255,255,255,0.15)}
+  .bottom-nav-btn.active,
+  .bottom-nav-btn:hover{background:rgba(255,255,255,0.15)}
+
+  /* PAGE SPACER */
+  .page-spacer{height:70px}
+
+  /* MODAL */
+  .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;align-items:center;justify-content:center;padding:20px}
+  .modal-bg.open{display:flex}
+  .modal{background:#fff;border-radius:20px;padding:28px 24px;width:100%;max-width:340px}
+  .modal h3{color:var(--pink);font-size:20px;margin-bottom:18px;text-align:center}
+  .modal input{width:100%;padding:11px 14px;border:1.5px solid #f8bbd0;border-radius:10px;font-size:14px;margin-bottom:12px;outline:none;color:#333}
+  .modal input:focus{border-color:var(--pink)}
+  .modal-submit{width:100%;background:var(--pink);color:#fff;border:none;border-radius:10px;padding:12px;font-size:15px;font-weight:600;cursor:pointer;margin-top:4px}
+  .modal-close{position:absolute;top:12px;right:16px;background:none;border:none;font-size:22px;cursor:pointer;color:#aaa}
+  .modal-wrap{position:relative}
+
+  /* PAGES */
+  .page{display:none}
+  .page.active{display:block}
+
+  .members-page{padding:20px 16px;text-align:center}
+  .lock-icon{font-size:60px;margin:30px 0 16px;color:var(--pink)}
+  .members-title{font-size:22px;font-weight:700;color:var(--pink);margin-bottom:10px}
+  .members-sub{font-size:14px;color:#888;margin-bottom:24px}
+  .members-cta{background:var(--pink);color:#fff;border:none;border-radius:12px;padding:13px 28px;font-size:15px;font-weight:600;cursor:pointer}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css"/>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="top-nav">
+  <div class="nav-logo">Subhashree ✨</div>
+  <div class="nav-links">
+    <button class="nav-btn" onclick="openLogin()">
+      <i class="ti ti-user"></i>
+      <span>Login</span>
+    </button>
+    <button class="nav-btn">
+      <i class="ti ti-user-plus"></i>
+      <span>Follow</span>
+    </button>
+    <button class="install-btn">Install</button>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="home-page" class="page active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg">
+      <i class="ti ti-camera" style="font-size:80px;color:rgba(255,255,255,0.3)"></i>
+    </div>
+    <div class="hero-overlay"></div>
+    <button class="subscribe-fab" onclick="openLogin()">
+      <i class="ti ti-bell" style="font-size:20px"></i>
+      <span>Subscribe</span>
+    </button>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="profile-section">
+    <div class="profile-name">Hi, I'm Subhashree 👻</div>
+    <div class="social-icons">
+      <button class="social-btn" aria-label="Instagram"><i class="ti ti-brand-instagram"></i></button>
+      <button class="social-btn" aria-label="Snapchat"><i class="ti ti-brand-snapchat"></i></button>
+    </div>
+    <p class="bio">Welcome to my official app. Some things aren't posted. They're shared 👻</p>
+    <div class="action-btns">
+      <button class="action-btn btn-outline">Brand Enquiry</button>
+      <button class="action-btn btn-outline" onclick="openLogin()">Chat Now</button>
+    </div>
+  </div>
+
+  <!-- SUBSCRIPTION SECTION -->
+  <div class="section">
+    <div class="section-title">Subscription 🤙</div>
+
+    <div class="sub-card">
+      <div class="sub-card-img-placeholder" style="background:#fce4ec">🌸</div>
+      <div class="sub-info">
+        <div class="sub-title">🌸 FAN ACCESS (CHAT UNLOCKED 🔓)</div>
+        <div class="sub-desc">🔒 Subscription with 30 days Chat option unlocked</div>
+        <div class="sub-price">₹199 / month</div>
+        <button class="sub-cta" onclick="openLogin()">Subscribe Now</button>
+      </div>
+    </div>
+
+    <div class="sub-card">
+      <div class="sub-card-img-placeholder" style="background:#fce4ec">⭐</div>
+      <div class="sub-info">
+        <div class="sub-title">⭐ VIP ACCESS (ALL UNLOCKED 🔑)</div>
+        <div class="sub-desc">🔒 Full access — exclusive content + priority chat + bonus posts</div>
+        <div class="sub-price">₹499 / month</div>
+        <button class="sub-cta" onclick="openLogin()">Subscribe Now</button>
+      </div>
+    </div>
+
+    <div class="sub-card">
+      <div class="sub-card-img-placeholder" style="background:#fce4ec">👑</div>
+      <div class="sub-info">
+        <div class="sub-title">👑 PREMIUM ANNUAL PASS 🎉</div>
+        <div class="sub-desc">🔒 All-in-one yearly plan. Best value — save 40%!</div>
+        <div class="sub-price">₹3,499 / year</div>
+        <button class="sub-cta" onclick="openLogin()">Subscribe Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-spacer"></div>
+</div>
+
+<!-- MEMBERS PAGE -->
+<div id="members-page" class="page">
+  <div class="members-page">
+    <div class="lock-icon"><i class="ti ti-lock"></i></div>
+    <div class="members-title">Members Only</div>
+    <p class="members-sub">Login or subscribe to access exclusive content and chat.</p>
+    <button class="members-cta" onclick="openLogin()">Login / Subscribe</button>
+  </div>
+  <div class="page-spacer"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="bottom-nav-btn active" id="btn-home" onclick="showPage('home')" aria-label="Home">
+    <i class="ti ti-home"></i>
+  </button>
+  <button class="bottom-nav-btn" id="btn-members" onclick="showPage('members')" aria-label="Members area">
+    <i class="ti ti-lock"></i>
+  </button>
+</nav>
+
+<!-- LOGIN MODAL -->
+<div class="modal-bg" id="login-modal" onclick="closeLogin(event)">
+  <div class="modal modal-wrap">
+    <button class="modal-close" onclick="closeLoginBtn()">✕</button>
+    <h3>Welcome Back 👋</h3>
+    <input type="email" placeholder="Email address" autocomplete="email"/>
+    <input type="password" placeholder="Password" autocomplete="current-password"/>
+    <button class="modal-submit" onclick="closeLoginBtn()">Login</button>
+    <p style="text-align:center;font-size:12px;color:#aaa;margin-top:12px">Don't have an account? <span style="color:#c2185b;cursor:pointer;font-weight:600">Sign up</span></p>
+  </div>
+</div>
+
+<script>
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(name+'-page').classList.add('active');
+  document.querySelectorAll('.bottom-nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('btn-'+name).classList.add('active');
+}
+function openLogin(){document.getElementById('login-modal').classList.add('open')}
+function closeLoginBtn(){document.getElementById('login-modal').classList.remove('open')}
+function closeLogin(e){if(e.target===document.getElementById('login-modal'))closeLoginBtn()}
+</script>
+</body>
+</html>
